@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Antistasi PvP &amp; PvE – Test Event Survey</title>
+<meta name="description" content="Anonymous survey about the Antistasi PvP & PvE test event of 12 December.">
+<meta property="og:title" content="Antistasi PvP & PvE – Test Event Survey">
+<meta property="og:description" content="Played on 12 December? Tell us what you think. 100% anonymous.">
+<meta property="og:image" content="bg_poster.jpg">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto+Condensed:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --accent: #e8a23a; --accent-2: #f3bb5e; --accent-dim: rgba(232,162,58,.16);
+  --panel: rgba(14,16,14,.74); --panel-2: rgba(255,255,255,.045); --line: rgba(255,255,255,.09);
+  --text: #eeeeea; --muted: #a7aba3; --bad: #e5533d;
+}
+* { box-sizing: border-box; }
+html { background: #0b0c0a; }
+body { margin: 0; min-height: 100%; background: transparent; color: var(--text);
+  font: 400 17px/1.5 "Roboto Condensed", "Arial Narrow", Arial, sans-serif; }
+#bg { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3;
+  filter: blur(13px) brightness(.68) saturate(1); transform: scale(1.1); }
+#shade { position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 35%, rgba(0,0,0,.05) 0%, rgba(0,0,0,.55) 75%, rgba(0,0,0,.8) 100%),
+              linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.15) 30%, rgba(0,0,0,.6) 100%); }
+#grain { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .035;
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.4) 0 1px, transparent 1px 3px); }
+
+/* top bar */
+header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 14px;
+  padding: 12px clamp(14px, 4vw, 40px); background: linear-gradient(180deg, rgba(8,9,8,.88), rgba(8,9,8,.55));
+  backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+header img { width: 42px; height: 42px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(232,162,58,.55); }
+.brand { line-height: 1; }
+.brand b { display: block; font: 700 20px/1 Oswald, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.brand span { font: 600 13px/1 Oswald, sans-serif; color: var(--accent); letter-spacing: .32em; }
+.lang { margin-left: auto; display: flex; border: 1px solid var(--line); }
+.lang button { all: unset; cursor: pointer; padding: 7px 13px; font: 600 14px Oswald, sans-serif; letter-spacing: .12em;
+  color: var(--muted); transition: .15s; }
+.lang button.on { background: var(--accent); color: #141414; }
+.lang button:not(.on):hover { color: var(--text); background: var(--panel-2); }
+#progress { position: absolute; left: 0; bottom: -1px; height: 3px; width: 0; background: var(--accent);
+  box-shadow: 0 0 12px rgba(232,162,58,.7); transition: width .4s ease; }
+
+main { width: min(780px, 100% - 28px); margin: clamp(22px, 5vh, 56px) auto 80px; }
+.screen { display: none; animation: in .45s ease both; }
+.screen.on { display: block; }
+@keyframes in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* intro */
+.hero { text-align: center; padding: clamp(20px, 6vh, 60px) 10px 10px; }
+.hero h1 { margin: 0; font: 700 clamp(40px, 8vw, 78px)/0.95 Oswald, sans-serif; letter-spacing: .03em; text-transform: uppercase;
+  text-shadow: 0 4px 30px rgba(0,0,0,.6); }
+.hero h2 { margin: 10px 0 0; font: 600 clamp(20px, 3.4vw, 30px)/1 Oswald, sans-serif; color: var(--accent); letter-spacing: .3em; text-transform: uppercase; }
+.hero .tag { display: inline-block; margin-top: 26px; padding: 7px 16px; font: 500 15px Oswald, sans-serif; letter-spacing: .22em;
+  text-transform: uppercase; border: 1px solid rgba(232,162,58,.5); background: rgba(0,0,0,.35); }
+.panel { position: relative; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(10px);
+  padding: clamp(18px, 3.5vw, 34px); box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+.panel::before { content: ""; position: absolute; left: 0; top: 0; width: 64px; height: 3px; background: var(--accent); }
+.intro-text { margin-top: 34px; }
+.intro-text p { margin: 0 0 12px; color: #dcdcd6; }
+.badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 24px; }
+.badge { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--panel-2); border: 1px solid var(--line);
+  font: 500 14px Oswald, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.badge i { color: var(--accent); font-style: normal; }
+
+/* section caption (like the trailer captions) */
+.caption { display: flex; gap: 14px; align-items: stretch; margin: 0 0 22px; }
+.caption .bar { width: 4px; background: var(--accent); box-shadow: 0 0 14px rgba(232,162,58,.6); }
+.caption h3 { margin: 0; font: 700 clamp(26px, 4.4vw, 38px)/1 Oswald, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+.caption small { display: block; margin-top: 6px; color: var(--muted); font: 500 14px Oswald, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+
+/* questions */
+.q { padding: 18px 0 20px; border-top: 1px solid var(--line); }
+.q:first-of-type { border-top: 0; padding-top: 4px; }
+.q > label, .q > .title { display: block; margin-bottom: 12px; font-weight: 700; font-size: 18px; color: #f4f4ef; }
+.q .req { color: var(--accent); margin-left: 4px; }
+.q .hint { display: block; margin-top: -8px; margin-bottom: 12px; color: var(--muted); font-size: 14px; }
+.q.missing { border-left: 3px solid var(--bad); padding-left: 14px; margin-left: -17px; }
+.q.missing .err { display: block; }
+.err { display: none; color: var(--bad); font-size: 14px; margin-top: 8px; }
+.opts { display: grid; gap: 8px; }
+.opt { all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 11px 14px; background: var(--panel-2);
+  border: 1px solid var(--line); transition: background .12s, border-color .12s, transform .12s; }
+.opt:hover { background: rgba(255,255,255,.08); border-color: rgba(232,162,58,.45); }
+.opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opt .box { flex: none; width: 18px; height: 18px; border: 2px solid #8b8f88; transition: .12s; }
+.opt.radio .box { border-radius: 50%; }
+.opt.on { background: var(--accent-dim); border-color: var(--accent); }
+.opt.on .box { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 0 45%, transparent 50%); }
+.opt.check.on .box { background: var(--accent); box-shadow: inset 0 0 0 3px #1b1b18; }
+.other-input { margin-top: 8px; display: none; }
+.other-input.on { display: block; }
+input[type=text], textarea { width: 100%; padding: 12px 14px; background: rgba(0,0,0,.35); border: 1px solid var(--line); color: var(--text);
+  font: inherit; resize: vertical; }
+input[type=text]:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+textarea { min-height: 96px; }
+.scale { display: flex; gap: 6px; flex-wrap: wrap; }
+.scale .opt { justify-content: center; min-width: 46px; padding: 11px 0; flex: 1; font: 600 18px Oswald, sans-serif; }
+.scale .opt .box { display: none; }
+.scale-labels { display: flex; justify-content: space-between; margin-top: 8px; color: var(--muted); font-size: 14px; gap: 12px; }
+.scale-labels span:last-child { text-align: right; }
+.grid-row { padding: 12px 0; border-top: 1px dashed rgba(255,255,255,.08); }
+.grid-row:first-child { border-top: 0; padding-top: 0; }
+.grid-row .rl { margin-bottom: 8px; color: #e6e6e1; }
+.grid-row .opts { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+.grid-row .opt { justify-content: center; padding: 9px 8px; font-size: 15px; }
+.grid-row .opt .box { display: none; }
+
+/* nav */
+.nav { display: flex; gap: 12px; justify-content: space-between; align-items: center; margin-top: 26px; }
+.btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px;
+  font: 600 17px Oswald, sans-serif; letter-spacing: .16em; text-transform: uppercase; transition: .15s; }
+.btn.primary { background: var(--accent); color: #151510; box-shadow: 0 8px 26px rgba(232,162,58,.25); }
+.btn.primary:hover { background: var(--accent-2); transform: translateY(-1px); }
+.btn.ghost { color: var(--muted); border: 1px solid var(--line); }
+.btn.ghost:hover { color: var(--text); border-color: rgba(255,255,255,.25); }
+.btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.btn[disabled] { opacity: .5; pointer-events: none; }
+.step { color: var(--muted); font: 500 14px Oswald, sans-serif; letter-spacing: .2em; }
+
+.done { text-align: center; padding: clamp(30px, 8vh, 80px) 10px; }
+.done h1 { margin: 0; font: 700 clamp(44px, 9vw, 84px)/1 Oswald, sans-serif; text-transform: uppercase; }
+.done h2 { margin: 12px 0 26px; color: var(--accent); font: 600 22px Oswald, sans-serif; letter-spacing: .26em; text-transform: uppercase; }
+.done p { max-width: 520px; margin: 0 auto 26px; color: #dcdcd6; }
+footer { text-align: center; color: rgba(255,255,255,.4); font-size: 13px; padding: 0 0 30px; letter-spacing: .05em; }
+@media (max-width: 560px) { .brand span { letter-spacing: .2em; } .btn { padding: 13px 18px; } .lang button { padding: 6px 10px; } }
+@media (prefers-reduced-motion: reduce) { #bg { display: none; } .screen { animation: none; } }
+</style>
+</head>
+<body>
+<video id="bg" autoplay muted loop playsinline preload="auto" poster="bg_poster.jpg"><source src="bg.mp4" type="video/mp4"></video>
+<div id="shade"></div><div id="grain"></div>
+
+<header>
+  <img src="logo.png" alt="">
+  <div class="brand"><b>Antistasi Ultimate</b><span>PVP &amp; PVE</span></div>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-lang="en">EN</button><button data-lang="ru">RU</button>
+  </div>
+  <div id="progress"></div>
+</header>
+
+<main id="app"></main>
+<footer id="foot"></footer>
+
+<script src="survey_data.js"></script>
+<script>
+const UI = {
+  en: { start: "Start the survey", next: "Next", back: "Back", submit: "Submit", step: "Step", of: "of",
+        required: "This question is required.", fixErrors: "Please answer the marked questions.",
+        anon: "100% anonymous", minutes: "About 10 minutes", langs: "English / Русский",
+        heroTag: "Test event survey · 12 December", other: "Other…",
+        doneTitle: "Thank you, rebel!", doneSub: "Your answers are in", doneText: "Every answer helps us build the next event and the campaign. See you on the battlefield!",
+        discord: "Back to Discord", sending: "Sending…", again: "You already sent this survey from this device. Thank you!",
+        sendError: "Sending failed. Check your connection and try again.", foot: "Antistasi PvP & PvE · fan-made survey · no names, e-mails or accounts are collected" },
+  ru: { start: "Начать опрос", next: "Далее", back: "Назад", submit: "Отправить", step: "Шаг", of: "из",
+        required: "Это обязательный вопрос.", fixErrors: "Пожалуйста, ответьте на отмеченные вопросы.",
+        anon: "100% анонимно", minutes: "Около 10 минут", langs: "English / Русский",
+        heroTag: "Опрос после тестового ивента · 12 декабря", other: "Другое…",
+        doneTitle: "Спасибо, повстанец!", doneSub: "Ваши ответы получены", doneText: "Каждый ответ помогает нам подготовить следующий ивент и кампанию. Увидимся на поле боя!",
+        discord: "Вернуться в Discord", sending: "Отправка…", again: "Вы уже отправили этот опрос с этого устройства. Спасибо!",
+        sendError: "Не удалось отправить. Проверьте соединение и попробуйте ещё раз.", foot: "Antistasi PvP & PvE · фанатский опрос · мы не собираем имена, e-mail или аккаунты" }
+};
+const DISCORD = "https://discord.gg/U7F3rzHfPR";
+
+let lang = new URLSearchParams(location.search).get("lang") || ((navigator.language || "").toLowerCase().startsWith("ru") ? "ru" : "en");
+if (!SURVEY.forms[lang]) lang = "en";
+const answers = {};          // question index -> value | array | {row: col} ; other text in answers[i + ':other']
+let screen = 0;              // 0 = intro, 1..n = sections, n+1 = done
+
+// group the questions into sections
+const sections = [];
+SURVEY.items.forEach((it, i) => {
+  if (it.type === "section") sections.push({ title: it, qs: [] });
+  else if (it.type !== "image") sections[sections.length - 1].qs.push(i);
+});
+const qIndex = SURVEY.items.map((it, i) => i).filter(i => !["section", "image"].includes(SURVEY.items[i].type));
+
+const el = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k === "class" ? e.className = v : k.startsWith("on") ? e.addEventListener(k.slice(2), v) : e.setAttribute(k, v);
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(k));
+  return e;
+};
+const t = k => UI[lang][k];
+const txt = it => it[lang];
+
+function render() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+  document.getElementById("foot").textContent = t("foot");
+  const app = document.getElementById("app");
+  app.innerHTML = "";
+  const total = sections.length;
+  document.getElementById("progress").style.width = (screen === 0 ? 0 : Math.min(screen, total + 1) / (total + 1) * 100) + "%";
+
+  if (screen === 0) {
+    const f = SURVEY.form[lang];
+    const already = localStorage.getItem("au_survey_sent");
+    app.append(el("section", { class: "screen on" },
+      el("div", { class: "hero" },
+        el("h1", {}, "Antistasi Ultimate"), el("h2", {}, "PvP & PvE"),
+        el("div", { class: "tag" }, t("heroTag"))),
+      el("div", { class: "panel intro-text" },
+        ...f.desc.split("\n\n").map(p => el("p", {}, p)),
+        el("div", { class: "badges" },
+          el("div", { class: "badge" }, el("i", {}, "◆"), t("anon")),
+          el("div", { class: "badge" }, el("i", {}, "◆"), t("minutes")),
+          el("div", { class: "badge" }, el("i", {}, "◆"), sections.length + " × " + (lang === "ru" ? "разделов" : "sections"))),
+        already ? el("p", { style: "color:var(--accent)" }, t("again")) : null,
+        el("div", { class: "nav" }, el("span"), el("button", { class: "btn primary", onclick: () => go(1) }, t("start"), " ▸")))));
+    return;
+  }
+  if (screen > total) {
+    app.append(el("section", { class: "screen on done" },
+      el("h1", {}, t("doneTitle")), el("h2", {}, t("doneSub")), el("p", {}, t("doneText")),
+      el("a", { class: "btn primary", href: DISCORD }, t("discord"), " ▸")));
+    return;
+  }
+  const sec = sections[screen - 1];
+  const panel = el("div", { class: "panel" },
+    el("div", { class: "caption" }, el("div", { class: "bar" }),
+      el("div", {}, el("h3", {}, txt(sec.title)), el("small", {}, `${t("step")} ${screen} ${t("of")} ${total}`))));
+  sec.qs.forEach(i => panel.append(question(i)));
+  const err = el("div", { class: "err", id: "secerr", style: "text-align:right" }, t("fixErrors"));
+  panel.append(err, el("div", { class: "nav" },
+    el("button", { class: "btn ghost", onclick: () => go(screen - 1) }, "◂ ", t("back")),
+    screen < total ? el("button", { class: "btn primary", onclick: () => validate() && go(screen + 1) }, t("next"), " ▸")
+                   : el("button", { class: "btn primary", id: "submit", onclick: submit }, t("submit"), " ▸")));
+  app.append(el("section", { class: "screen on" }, panel));
+}
+
+function question(i) {
+  const it = SURVEY.items[i], v = txt(it), id = "q" + i;
+  const isText = ["paragraph", "text"].includes(it.type);
+  const title = isText ? v : v[0];
+  const wrap = el("div", { class: "q", id },
+    el(isText ? "label" : "div", { class: "title", ...(isText ? { for: id + "t" } : {}) }, title, it.req ? el("span", { class: "req" }, "*") : null));
+  if (isText) {
+    const ta = el("textarea", { id: id + "t", rows: 3 });
+    ta.value = answers[i] || "";
+    ta.addEventListener("input", () => { answers[i] = ta.value; wrap.classList.remove("missing"); });
+    wrap.append(ta);
+  } else if (it.type === "choice" || it.type === "checkbox") {
+    const multi = it.type === "checkbox";
+    const opts = el("div", { class: "opts", role: multi ? "group" : "radiogroup" });
+    const choices = [...v[1]];
+    if (it.other) choices.push("__other__");
+    const other = el("input", { type: "text", class: "other-input", placeholder: t("other") });
+    other.value = answers[i + ":other"] || "";
+    other.addEventListener("input", () => answers[i + ":other"] = other.value);
+    choices.forEach(c => {
+      const sel = () => multi ? (answers[i] || []).includes(c) : answers[i] === c;
+      const b = el("button", { class: "opt " + (multi ? "check" : "radio"), type: "button", role: multi ? "checkbox" : "radio" },
+        el("span", { class: "box" }), c === "__other__" ? t("other") : c);
+      const upd = () => { opts.querySelectorAll(".opt").forEach((x, k) => { const on = multi ? (answers[i] || []).includes(choices[k]) : answers[i] === choices[k]; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); });
+                          other.classList.toggle("on", multi ? (answers[i] || []).includes("__other__") : answers[i] === "__other__"); };
+      b.addEventListener("click", () => {
+        if (multi) { const a = new Set(answers[i] || []); a.has(c) ? a.delete(c) : a.add(c); answers[i] = [...a]; }
+        else answers[i] = c;
+        wrap.classList.remove("missing"); upd();
+        if (c === "__other__" && other.classList.contains("on")) other.focus();
+      });
+      opts.append(b);
+      queueMicrotask(upd);
+    });
+    wrap.append(opts, other);
+  } else if (it.type === "scale") {
+    const [lo, hi, l1, l2] = v[1];
+    const row = el("div", { class: "scale", role: "radiogroup" });
+    for (let n = lo; n <= hi; n++) {
+      const b = el("button", { class: "opt radio" + (answers[i] === n ? " on" : ""), type: "button", role: "radio" }, String(n));
+      b.addEventListener("click", () => { answers[i] = n; wrap.classList.remove("missing"); row.querySelectorAll(".opt").forEach(x => x.classList.toggle("on", x === b)); });
+      row.append(b);
+    }
+    wrap.append(row, el("div", { class: "scale-labels" }, el("span", {}, `${lo} = ${l1}`), el("span", {}, `${hi} = ${l2}`)));
+  } else if (it.type === "grid") {
+    const [, rows, cols] = v;
+    answers[i] = answers[i] || {};
+    rows.forEach((r, ri) => {
+      const opts = el("div", { class: "opts", role: "radiogroup" });
+      cols.forEach(c => {
+        const b = el("button", { class: "opt radio" + (answers[i][ri] === c ? " on" : ""), type: "button", role: "radio" }, el("span", { class: "box" }), c);
+        b.addEventListener("click", () => { answers[i][ri] = c; opts.querySelectorAll(".opt").forEach(x => x.classList.toggle("on", x === b)); });
+        opts.append(b);
+      });
+      wrap.append(el("div", { class: "grid-row" }, el("div", { class: "rl" }, r), opts));
+    });
+  }
+  wrap.append(el("span", { class: "err" }, t("required")));
+  return wrap;
+}
+
+function answered(i) {
+  const a = answers[i];
+  if (a == null || a === "") return false;
+  if (Array.isArray(a)) return a.length > 0;
+  if (typeof a === "object") return Object.keys(a).length > 0;
+  return true;
+}
+function validate() {
+  let ok = true, first = null;
+  for (const i of sections[screen - 1].qs) {
+    if (SURVEY.items[i].req && !answered(i)) { ok = false; const q = document.getElementById("q" + i); q.classList.add("missing"); first = first || q; }
+  }
+  document.getElementById("secerr").style.display = ok ? "none" : "block";
+  if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+  return ok;
+}
+function go(n) { screen = Math.max(0, n); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+
+async function submit() {
+  if (!validate()) return;
+  const btn = document.getElementById("submit");
+  btn.setAttribute("disabled", ""); btn.textContent = t("sending");
+  const f = SURVEY.forms[lang], body = new URLSearchParams();
+  qIndex.forEach((i, k) => {
+    const it = SURVEY.items[i], entries = f.questions[k].entries, a = answers[i];
+    if (!answered(i)) return;
+    if (it.type === "grid") { Object.entries(a).forEach(([ri, c]) => body.append("entry." + entries[ri], c)); return; }
+    const vals = Array.isArray(a) ? a : [a];
+    for (const v of vals) {
+      if (v === "__other__") { body.append("entry." + entries[0], "__other_option__"); body.append("entry." + entries[0] + ".other_option_response", answers[i + ":other"] || ""); }
+      else body.append("entry." + entries[0], String(v));
+    }
+  });
+  body.append("pageHistory", Array.from({ length: f.pages }, (_, n) => n).join(","));
+  try {
+    await fetch(f.action, { method: "POST", mode: "no-cors", body });
+    localStorage.setItem("au_survey_sent", "1");
+    go(sections.length + 1);
+  } catch (e) {
+    btn.removeAttribute("disabled"); btn.textContent = t("submit");
+    alert(t("sendError"));
+  }
+}
+
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
+  lang = b.dataset.lang;
+  const u = new URL(location); u.searchParams.set("lang", lang); history.replaceState(null, "", u);
+  render();
+}));
+render();
+</script>
+</body>
+</html>
