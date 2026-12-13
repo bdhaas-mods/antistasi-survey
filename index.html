@@ -64,6 +64,18 @@ main { width: min(780px, 100% - 28px); margin: clamp(22px, 5vh, 56px) auto 80px;
 .panel::before { content: ""; position: absolute; left: 0; top: 0; width: 64px; height: 3px; background: var(--accent); }
 .intro-text { margin-top: 34px; }
 .intro-text p { margin: 0 0 12px; color: #dcdcd6; }
+.intro-text p.lead { font: 600 21px/1.35 Oswald, sans-serif; color: #fff; letter-spacing: .01em; }
+.intro-text p.sign { color: var(--accent); font: 500 15px Oswald, sans-serif; letter-spacing: .14em; text-transform: uppercase; margin: -2px 0 18px; }
+.drop { display: block; padding: 22px; text-align: center; border: 2px dashed rgba(232,162,58,.45); background: rgba(0,0,0,.25); cursor: pointer; transition: .15s; }
+.drop:hover, .drop.over { background: var(--accent-dim); border-color: var(--accent); }
+.drop b { display: block; font: 600 17px Oswald, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.drop input { display: none; }
+.drop .hint { display: block; margin-top: 8px; }
+.files { margin-top: 10px; display: grid; gap: 6px; }
+.file { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; background: var(--panel-2); border: 1px solid var(--line); font-size: 15px; }
+.file.bad { border-color: var(--bad); color: #f1a497; }
+.file button { all: unset; cursor: pointer; color: var(--muted); padding: 0 4px; }
+.file button:hover { color: var(--bad); }
 .badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 24px; }
 .badge { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--panel-2); border: 1px solid var(--line);
   font: 500 14px Oswald, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
@@ -158,29 +170,36 @@ const UI = {
         heroTag: "Test event survey · 12 December", other: "Other…",
         doneTitle: "Thank you, rebel!", doneSub: "Your answers are in", doneText: "Every answer helps us build the next event and the campaign. See you on the battlefield!",
         discord: "Back to Discord", sending: "Sending…", again: "You already sent this survey from this device. Thank you!",
-        sendError: "Sending failed. Check your connection and try again.", foot: "Antistasi PvP & PvE · fan-made survey · no names, e-mails or accounts are collected" },
+        sendError: "Sending failed. Check your connection and try again.", sign: "— bdhaas, creator of Antistasi PvP & PvE",
+        pick: "Click or drop files here", pickSub: "Images or short videos · max 10 MB each · max 5 files", tooBig: "too big (max 10 MB): paste a link in the text box instead",
+        uploading: "Uploading file", uploadFail: "Your answers were sent, but some uploads failed (file too big or connection).", sections: "sections", foot: "Antistasi PvP & PvE · fan-made survey · no names, e-mails or accounts are collected" },
   ru: { start: "Начать опрос", next: "Далее", back: "Назад", submit: "Отправить", step: "Шаг", of: "из",
         required: "Это обязательный вопрос.", fixErrors: "Пожалуйста, ответьте на отмеченные вопросы.",
         anon: "100% анонимно", minutes: "Около 10 минут", langs: "English / Русский",
         heroTag: "Опрос после тестового ивента · 12 декабря", other: "Другое…",
         doneTitle: "Спасибо, повстанец!", doneSub: "Ваши ответы получены", doneText: "Каждый ответ помогает нам подготовить следующий ивент и кампанию. Увидимся на поле боя!",
         discord: "Вернуться в Discord", sending: "Отправка…", again: "Вы уже отправили этот опрос с этого устройства. Спасибо!",
-        sendError: "Не удалось отправить. Проверьте соединение и попробуйте ещё раз.", foot: "Antistasi PvP & PvE · фанатский опрос · мы не собираем имена, e-mail или аккаунты" }
+        sendError: "Не удалось отправить. Проверьте соединение и попробуйте ещё раз.", sign: "— bdhaas, автор Antistasi PvP & PvE",
+        pick: "Нажмите или перетащите файлы сюда", pickSub: "Изображения или короткие видео · до 10 МБ каждый · до 5 файлов", tooBig: "слишком большой (макс. 10 МБ): вставьте ссылку в текстовое поле",
+        uploading: "Загрузка файла", uploadFail: "Ваши ответы отправлены, но некоторые файлы не загрузились (слишком большие или нет соединения).", sections: "разделов", foot: "Antistasi PvP & PvE · фанатский опрос · мы не собираем имена, e-mail или аккаунты" }
 };
 const DISCORD = "https://discord.gg/U7F3rzHfPR";
 
 let lang = new URLSearchParams(location.search).get("lang") || ((navigator.language || "").toLowerCase().startsWith("ru") ? "ru" : "en");
 if (!SURVEY.forms[lang]) lang = "en";
-const answers = {};          // question index -> value | array | {row: col} ; other text in answers[i + ':other']
+const answers = {};
+const uploads = [];          // File objects chosen in the upload box
+const MAX_FILE = 10 * 1024 * 1024, MAX_FILES = 5;
+let uploadFailed = false;          // question index -> value | array | {row: col} ; other text in answers[i + ':other']
 let screen = 0;              // 0 = intro, 1..n = sections, n+1 = done
 
 // group the questions into sections
 const sections = [];
 SURVEY.items.forEach((it, i) => {
   if (it.type === "section") sections.push({ title: it, qs: [] });
-  else if (it.type !== "image") sections[sections.length - 1].qs.push(i);
+  else if (it.type !== "image") sections[sections.length - 1].qs.push(i);   // includes the upload box
 });
-const qIndex = SURVEY.items.map((it, i) => i).filter(i => !["section", "image"].includes(SURVEY.items[i].type));
+const qIndex = SURVEY.items.map((it, i) => i).filter(i => !["section", "image", "upload"].includes(SURVEY.items[i].type));
 
 const el = (tag, attrs = {}, ...kids) => {
   const e = document.createElement(tag);
@@ -208,11 +227,11 @@ function render() {
         el("h1", {}, "Antistasi Ultimate"), el("h2", {}, "PvP & PvE"),
         el("div", { class: "tag" }, t("heroTag"))),
       el("div", { class: "panel intro-text" },
-        ...f.desc.split("\n\n").map(p => el("p", {}, p)),
+        ...f.desc.split("\n\n").flatMap((p, k) => k === 0 ? [el("p", { class: "lead" }, p)] : k === 1 ? [el("p", {}, p), el("p", { class: "sign" }, t("sign"))] : [el("p", {}, p)]),
         el("div", { class: "badges" },
           el("div", { class: "badge" }, el("i", {}, "◆"), t("anon")),
           el("div", { class: "badge" }, el("i", {}, "◆"), t("minutes")),
-          el("div", { class: "badge" }, el("i", {}, "◆"), sections.length + " × " + (lang === "ru" ? "разделов" : "sections"))),
+          el("div", { class: "badge" }, el("i", {}, "◆"), sections.length + " × " + t("sections"))),
         already ? el("p", { style: "color:var(--accent)" }, t("again")) : null,
         el("div", { class: "nav" }, el("span"), el("button", { class: "btn primary", onclick: () => go(1) }, t("start"), " ▸")))));
     return;
@@ -220,6 +239,7 @@ function render() {
   if (screen > total) {
     app.append(el("section", { class: "screen on done" },
       el("h1", {}, t("doneTitle")), el("h2", {}, t("doneSub")), el("p", {}, t("doneText")),
+      uploadFailed ? el("p", { style: "color:var(--bad)" }, t("uploadFail")) : null,
       el("a", { class: "btn primary", href: DISCORD }, t("discord"), " ▸")));
     return;
   }
@@ -238,6 +258,7 @@ function render() {
 
 function question(i) {
   const it = SURVEY.items[i], v = txt(it), id = "q" + i;
+  if (it.type === "upload") return uploadBox(i, v);
   const isText = ["paragraph", "text"].includes(it.type);
   const title = isText ? v : v[0];
   const wrap = el("div", { class: "q", id },
@@ -297,6 +318,42 @@ function question(i) {
   return wrap;
 }
 
+function uploadBox(i, v) {
+  const list = el("div", { class: "files" });
+  const input = el("input", { type: "file", multiple: "", accept: "image/*,video/*" });
+  const drop = el("label", { class: "drop" }, el("b", {}, "📎 " + t("pick")), el("span", { class: "hint" }, t("pickSub")), input);
+  const show = () => {
+    list.innerHTML = "";
+    uploads.forEach((f, k) => {
+      const big = f.size > MAX_FILE;
+      list.append(el("div", { class: "file" + (big ? " bad" : "") },
+        el("span", {}, f.name + " · " + (f.size / 1048576).toFixed(1) + " MB" + (big ? " · " + t("tooBig") : "")),
+        el("button", { type: "button", "aria-label": "remove", onclick: () => { uploads.splice(k, 1); show(); } }, "✕")));
+    });
+  };
+  const add = files => { for (const f of files) if (uploads.length < MAX_FILES) uploads.push(f); show(); };
+  input.addEventListener("change", () => { add(input.files); input.value = ""; });
+  drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+  drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); add(e.dataTransfer.files); });
+  show();
+  return el("div", { class: "q", id: "q" + i }, el("div", { class: "title" }, v[0]), el("span", { class: "hint" }, v[1]), drop, list);
+}
+
+async function sendUploads(btn) {
+  const good = uploads.filter(f => f.size <= MAX_FILE);
+  uploadFailed = good.length < uploads.length;
+  for (let k = 0; k < good.length; k++) {
+    btn.textContent = `${t("uploading")} ${k + 1}/${good.length}…`;
+    try {
+      const data = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(good[k]); });
+      await fetch(SURVEY.upload, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ name: good[k].name, type: good[k].type, data, lang }) });
+    }
+    catch (e) { uploadFailed = true; }
+  }
+}
+
 function answered(i) {
   const a = answers[i];
   if (a == null || a === "") return false;
@@ -334,6 +391,7 @@ async function submit() {
   try {
     await fetch(f.action, { method: "POST", mode: "no-cors", body });
     localStorage.setItem("au_survey_sent", "1");
+    if (uploads.length && SURVEY.upload) await sendUploads(btn);
     go(sections.length + 1);
   } catch (e) {
     btn.removeAttribute("disabled"); btn.textContent = t("submit");
