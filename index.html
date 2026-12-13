@@ -154,6 +154,21 @@ footer { text-align: center; color: rgba(255,255,255,.4); font-size: 13px; paddi
 .socials{left:12px;bottom:12px;gap:6px}.socials a{padding:7px 10px;gap:7px;font-size:12px;letter-spacing:.1em}.socials svg{width:16px;height:16px}
 .socials a.bmc{background:#ff5e5b;border-color:#ff5e5b;color:#fff}.socials a.bmc svg{fill:#fff}.socials a.bmc:hover{background:#ff7a77}
 @media (max-width:1800px){.socials a:not(.bmc){font-size:0;gap:0;padding:7px 9px}}
+
+/* website nav in the top bar */
+.topnav { margin-left: auto; display: flex; gap: 2px; flex-wrap: wrap; }
+.topnav a { padding: 8px 11px; font: 600 14px/1 Oswald, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; transition: .15s; }
+.topnav a:hover { color: var(--text); }
+.topnav a.on { color: var(--text); border-bottom-color: var(--accent); }
+.topnav + .lang { margin-left: 14px; }
+html[lang="ru"] .topnav .l-en, html:not([lang="ru"]) .topnav .l-ru { display: none; }
+@media (max-width: 1100px) { .topnav a { padding: 7px 7px; font-size: 12px; letter-spacing: .08em; } }
+@media (max-width: 860px) { header { flex-wrap: wrap; } .topnav { order: 3; width: 100%; margin-left: 0; justify-content: center; } .topnav + .lang { margin-left: auto; } }
+/* support + socials (v3: bigger, Antistasi orange support button) */
+.socials a { padding: 9px 13px; gap: 8px; font-size: 14px; letter-spacing: .1em; }
+.socials svg { width: 19px; height: 19px; }
+.socials a.bmc { background: var(--accent); border-color: var(--accent); color: #141414; } .socials a.bmc svg { fill: #141414; }
+.socials a.bmc:hover { background: var(--accent-2); color: #000; }
 </style>
 </head>
 <body>
@@ -163,6 +178,7 @@ footer { text-align: center; color: rgba(255,255,255,.4); font-size: 13px; paddi
 <header>
   <img src="logo.png" alt="">
   <div class="brand"><b>Antistasi Ultimate</b><span>PVP &amp; PVE</span></div>
+  <nav class="topnav" aria-label="Website"><a href="https://basdehaas19981010-ops.github.io/antistasi-pvpve/index.html"><span class="l-en">Home</span><span class="l-ru">Главная</span></a><a href="https://basdehaas19981010-ops.github.io/antistasi-pvpve/gameplay.html"><span class="l-en">Gameplay</span><span class="l-ru">Геймплей</span></a><a href="https://basdehaas19981010-ops.github.io/antistasi-pvpve/join.html"><span class="l-en">Join</span><span class="l-ru">Как зайти</span></a><a href="https://basdehaas19981010-ops.github.io/antistasi-pvpve/events.html"><span class="l-en">Events</span><span class="l-ru">События</span></a><a href="https://basdehaas19981010-ops.github.io/antistasi-pvpve/roadmap.html"><span class="l-en">Roadmap</span><span class="l-ru">Планы</span></a><a href="https://basdehaas19981010-ops.github.io/antistasi-pvpve/media.html"><span class="l-en">Media</span><span class="l-ru">Медиа</span></a><a href="https://basdehaas19981010-ops.github.io/antistasi-pvpve/community.html"><span class="l-en">Community</span><span class="l-ru">Сообщество</span></a><a class="on" href="./" aria-current="page"><span class="l-en">Survey</span><span class="l-ru">Опрос</span></a></nav>
   <div class="lang" role="group" aria-label="Language">
     <button data-lang="en">EN</button><button data-lang="ru">RU</button>
   </div>
